@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRON — Holographic Core</title>
+<style>
+:root{
+  --cyan:#6cecff; --blue:#258dff; --deep:#06162c; --glow:rgba(52,177,255,.7);
+  --muted:rgba(160,210,255,.58);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#030914;color:#dff8ff;font-family:Inter,Segoe UI,Arial,sans-serif}
+body{display:grid;place-items:center;min-height:100vh;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 44%,#0a2444 0%,#061426 34%,#030914 72%)}
+.core-stage{width:min(100vw,900px);height:min(100vh,760px);min-height:540px;position:relative;display:grid;place-items:center;isolation:isolate}
+.ambient{position:absolute;inset:5%;border-radius:50%;background:radial-gradient(circle,rgba(18,111,204,.13),transparent 65%);filter:blur(20px);animation:ambient 5s ease-in-out infinite alternate}
+.grid-floor{position:absolute;width:120%;height:36%;bottom:2%;left:-10%;opacity:.18;transform:perspective(380px) rotateX(66deg);
+ background-image:linear-gradient(rgba(65,173,255,.32) 1px,transparent 1px),linear-gradient(90deg,rgba(65,173,255,.32) 1px,transparent 1px);
+ background-size:38px 38px;mask-image:linear-gradient(transparent,black 35%,transparent)}
+.core{width:min(76vw,560px);aspect-ratio:1;position:relative;display:grid;place-items:center;transform-style:preserve-3d;transition:transform .18s ease-out;z-index:2}
+.halo{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(35,145,255,.12),rgba(10,75,150,.05) 46%,transparent 70%);filter:blur(8px);animation:halo 3.8s ease-in-out infinite}
+.ring{position:absolute;border:1px solid rgba(95,210,255,.56);border-radius:50%;box-shadow:0 0 12px rgba(50,174,255,.18),inset 0 0 12px rgba(50,174,255,.12)}
+.ring::before,.ring::after{content:"";position:absolute;border-radius:50%;inset:7px;border:1px dashed rgba(116,222,255,.26)}
+.ring-a{inset:7%;transform:rotateX(72deg) rotateZ(-18deg);animation:spin 18s linear infinite}
+.ring-b{inset:14%;transform:rotateY(69deg) rotateZ(28deg);border-color:rgba(65,160,255,.65);animation:spin-rev 13s linear infinite}
+.ring-c{inset:20%;transform:rotateX(72deg) rotateZ(62deg);border-style:dotted;animation:spin 24s linear infinite}
+.ring-d{inset:2%;transform:rotateY(72deg) rotateZ(-48deg);border-color:rgba(90,218,255,.3);animation:spin-rev 30s linear infinite}
+.ring-a::before{inset:15px}.ring-b::after{inset:18px}
+.orbit-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#c9faff;box-shadow:0 0 8px 3px #3bbdff,0 0 25px 8px rgba(30,143,255,.7)}
+.dot-one{top:15%;left:26%;animation:blink 2s infinite}
+.dot-two{right:13%;top:44%;width:6px;height:6px;animation:blink 1.6s infinite .4s}
+.dot-three{bottom:17%;left:30%;width:7px;height:7px;animation:blink 2.4s infinite .8s}
+.core-shell{width:42%;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 46%,rgba(150,239,255,.24) 0%,rgba(26,140,255,.18) 25%,rgba(5,36,75,.72) 58%,rgba(3,15,34,.92) 72%);
+ border:1px solid rgba(151,237,255,.9);box-shadow:0 0 15px rgba(87,207,255,.8),0 0 48px rgba(22,131,255,.55),inset 0 0 28px rgba(79,191,255,.48),inset 0 0 65px rgba(17,98,208,.32);
+ animation:core-breathe 3.4s ease-in-out infinite}
+.core-shell::before{content:"";position:absolute;inset:-9%;border-radius:50%;border:2px solid transparent;border-top-color:#9af4ff;border-bottom-color:rgba(48,143,255,.5);filter:drop-shadow(0 0 8px #3cbfff);animation:spin 7s linear infinite}
+.core-shell::after{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(174,243,255,.48);box-shadow:inset 0 0 20px rgba(48,163,255,.35)}
+.core-light{position:absolute;width:54%;height:54%;border-radius:50%;background:radial-gradient(circle,rgba(232,255,255,.98) 0%,rgba(116,229,255,.8) 9%,rgba(27,150,255,.5) 30%,rgba(10,85,184,.1) 68%,transparent 72%);filter:blur(1px);box-shadow:0 0 30px 8px rgba(47,169,255,.5);animation:light-pulse 2.8s ease-in-out infinite}
+.core-cross{position:absolute;width:76%;height:76%;border-radius:50%;border:1px solid rgba(111,220,255,.28);transform:rotate(45deg) scaleX(.7)}
+.core-cross::before,.core-cross::after{content:"";position:absolute;left:50%;top:50%;background:rgba(133,230,255,.42);transform:translate(-50%,-50%)}
+.core-cross::before{width:1px;height:100%}.core-cross::after{height:1px;width:100%}
+.core-label{position:absolute;z-index:4;text-align:center;letter-spacing:.26em;font-size:clamp(10px,1.5vw,14px);font-weight:600;text-shadow:0 0 12px #55cfff}
+.core-label small{display:block;margin-top:9px;font-size:8px;letter-spacing:.32em;color:#8bdfff;font-weight:400}
+.scan{position:absolute;inset:0;border-radius:50%;background:linear-gradient(transparent 48%,rgba(117,226,255,.1) 50%,transparent 52%);animation:scan 4s linear infinite;pointer-events:none}
+.readout{position:absolute;z-index:3;color:var(--muted);font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:1.8}
+.readout strong{display:block;color:#b9f4ff;font-size:12px;font-weight:500;letter-spacing:.2em}
+.readout::before{content:"";display:inline-block;width:22px;height:1px;background:#58cfff;vertical-align:middle;margin-right:9px;box-shadow:0 0 8px #48c7ff}
+.readout-left{left:5%;top:34%}.readout-right{right:4%;top:37%;text-align:right}.readout-right::before{display:none}.readout-right::after{content:"";display:inline-block;width:22px;height:1px;background:#58cfff;vertical-align:middle;margin-left:9px;box-shadow:0 0 8px #48c7ff}
+.readout-bottom{left:50%;bottom:8%;transform:translateX(-50%);text-align:center}
+.readout-bottom::before{display:none}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 12px;border:1px solid rgba(104,220,255,.26);border-radius:99px;background:rgba(7,31,56,.5);font-size:9px;letter-spacing:.22em;color:#b6efff}
+.status i{width:6px;height:6px;border-radius:50%;background:#6dffce;box-shadow:0 0 10px #6dffce}
+.brand{position:absolute;top:7%;left:50%;transform:translateX(-50%);text-align:center;letter-spacing:.42em;font-size:clamp(17px,2.7vw,25px);font-weight:300;text-shadow:0 0 18px rgba(71,192,255,.65);white-space:nowrap}
+.brand span{display:block;margin-top:8px;font-size:8px;letter-spacing:.38em;color:#7bb8df}
+.corner{position:absolute;width:36px;height:36px;border-color:rgba(95,194,255,.3);border-style:solid}
+.c1{top:7%;left:7%;border-width:1px 0 0 1px}.c2{top:7%;right:7%;border-width:1px 1px 0 0}.c3{bottom:7%;left:7%;border-width:0 0 1px 1px}.c4{bottom:7%;right:7%;border-width:0 1px 1px 0}
+@keyframes spin{to{transform:rotateX(72deg) rotateZ(342deg)}}
+@keyframes spin-rev{to{transform:rotateY(69deg) rotateZ(-332deg)}}
+@keyframes core-breathe{0%,100%{transform:scale(.97);filter:brightness(.9)}50%{transform:scale(1.04);filter:brightness(1.3)}}
+@keyframes light-pulse{0%,100%{opacity:.7;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes halo{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
+@keyframes ambient{from{opacity:.5;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes scan{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media(max-width:620px){
+ .core-stage{min-height:500px}.core{width:94vw}.readout{font-size:8px}.readout-left{left:2%;top:25%}.readout-right{right:2%;top:68%}.readout-bottom{bottom:5%}.brand{top:5%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="core-stage" aria-label="ULTRON holographic core visualisation">
+  <div class="ambient"></div><div class="grid-floor"></div>
+  <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+  <header class="brand">U L T R O N<span>PERSONAL ARTIFICIAL INTELLIGENCE</span></header>
+  <div class="readout readout-left"><strong>CORE SYSTEM</strong>NEURAL MATRIX<br>SYNC: 99.8%</div>
+  <div class="readout readout-right"><strong>ENERGY FIELD</strong>STABILITY: OPTIMAL<br>RESONANCE: 4.8 GHz</div>
+  <section class="core" id="core">
+    <div class="halo"></div>
+    <div class="ring ring-d"></div><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="ring ring-c"></div>
+    <div class="orbit-dot dot-one"></div><div class="orbit-dot dot-two"></div><div class="orbit-dot dot-three"></div>
+    <div class="core-shell">
+      <div class="core-cross"></div><div class="core-light"></div>
+      <div class="core-label">ULTRON<small>CORE ONLINE</small></div>
+      <div class="scan"></div>
+    </div>
+  </section>
+  <div class="readout readout-bottom">SYSTEM INITIALISED<br><span class="status"><i></i> ALL SYSTEMS NOMINAL</span></div>
+</main>
+<script>
+(() => {
+  const core = document.getElementById('core');
+  const stage = document.querySelector('.core-stage');
+  if (!core || !stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  stage.addEventListener('pointermove', (event) => {
+    const rect = stage.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    core.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 8}deg)`;
+  });
+  stage.addEventListener('pointerleave', () => { core.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
+})();
+</script>
+</body>
+</html>

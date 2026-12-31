@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRON | Creative Studio</title>
+    <link rel="stylesheet" href="/static/creative/creative.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">U</div>
+            <div>
+                <h1>ULTRON</h1>
+                <p>CREATIVE STUDIO</p>
+            </div>
+        </div>
+
+        <a href="/" class="back-link">← Back to ULTRON</a>
+    </header>
+
+    <main class="workspace">
+
+        <section class="intro">
+            <span class="eyebrow">AI-POWERED CREATION</span>
+            <h2>Imagine it. Create it.</h2>
+            <p>Turn your ideas into original visual creations with Cloudflare Workers AI.</p>
+        </section>
+
+        <section class="generator">
+
+            <div class="section-heading">
+                <div>
+                    <h3>AI Image Generator</h3>
+                    <p>Describe the image you want ULTRON to create.</p>
+                </div>
+                <span class="status" id="engineStatus">CLOUDFLARE FLUX · CHECKING</span>
+            </div>
+
+            <label for="prompt">Your image prompt</label>
+
+            <textarea
+                id="prompt"
+                maxlength="2000"
+                placeholder="Example: A futuristic Indian city at night, flying vehicles, cinematic lighting, ultra-detailed..."
+            ></textarea>
+
+            <div class="prompt-footer">
+                <span id="characterCount">0 / 2000</span>
+                <button id="generateButton" onclick="generateImage()">
+                    <span id="buttonText">✦ Generate Image</span>
+                </button>
+            </div>
+
+            <div id="message" class="message"></div>
+            <div id="enhancedPromptBox" class="enhanced-prompt hidden">
+    <h4>Prompt sent to Cloudflare FLUX</h4>
+    <p id="enhancedPromptText"></p>
+</div>
+
+            <div class="result-area">
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">✧</div>
+                    <h3>Your creation will appear here</h3>
+                    <p>Enter a prompt above to generate your first image.</p>
+                </div>
+
+                <div id="imageResult" class="image-result hidden">
+                    <img id="generatedImage" alt="ULTRON generated image">
+
+                    <div class="image-actions">
+                        <span id="imageName">Generated image</span>
+                        <a id="downloadButton" href="#" download>
+                            ↓ Download Image
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        <p class="provider-note">Image provider: Cloudflare Workers AI · FLUX.1 schnell. No Gemini, Canva, or automatic paid-provider fallback.</p>
+
+        </section>
+
+        <section class="history-section">
+            <div class="section-heading">
+                <div>
+                    <h3>Creation History</h3>
+                    <p>Your previously generated images. Generated files remain stored on this computer.</p>
+                </div>
+                <button class="secondary-button" onclick="loadHistory()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div id="historyGrid" class="history-grid">
+                <p class="history-empty">Your generated images will appear here.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        ULTRON CREATIVE STUDIO · POWERED BY AI
+    </footer>
+
+</div>
+
+<script src="/static/creative/creative.js"></script>
+</body>
+</html>
